@@ -1,9 +1,13 @@
 import { Component } from '@angular/core';
+import { HomePage } from './home/home.page';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  template: `<h1>APP WORKS</h1>`
+  imports: [HomePage],
+  template: `
+    <app-home></app-home>
+  `
 })
 export class AppComponent {}
 
