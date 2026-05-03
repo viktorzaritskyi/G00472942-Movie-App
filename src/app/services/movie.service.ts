@@ -1,0 +1,25 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class MovieService {
+
+  private apiKey = '9be82c71d81fd1f9d9d641409904b2bf';
+  private baseUrl = 'https://api.themoviedb.org/3';
+  private imageBaseUrl = 'https://image.tmdb.org/t/p/w200';
+
+  constructor(private http: HttpClient) {}
+
+  getTrendingMovies() {
+    return this.http.get<any>(
+      `${this.baseUrl}/trending/movie/day?api_key=${this.apiKey}`
+    );
+  }
+
+  getImageUrl(path: string): string {
+    return path ? `${this.imageBaseUrl}${path}` : '';
+  }
+  
+}

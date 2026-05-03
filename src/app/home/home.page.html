@@ -1,23 +1,7 @@
- <!-- <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<h1>Trending Movies</h1>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
-</ion-content>-->
-
-
-<h1>Hello Home Page</h1> 
+<div *ngFor="let movie of movies" style="margin-bottom: 20px;">
+  <h3>{{ movie.title }}</h3>
+  <img [src]="'https://image.tmdb.org/t/p/w200' + movie.poster_path">
+  <p>{{ movie.overview }}</p>
+</div>
