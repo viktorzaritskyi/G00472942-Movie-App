@@ -27,5 +27,17 @@ export class MovieService {
   getImageUrl(path: string): string {
     return path ? `${this.imageBaseUrl}${path}` : '';
   }
+
+  getMovieDetails(id: number) {
+    return this.http.get<any>(
+      `${this.baseUrl}/movie/${id}?api_key=${this.apiKey}`
+    );
+  }
+  
+  getMovieCredits(id: number) {
+    return this.http.get<any>(
+      `${this.baseUrl}/movie/${id}/credits?api_key=${this.apiKey}`
+    );
+  }
   
 }

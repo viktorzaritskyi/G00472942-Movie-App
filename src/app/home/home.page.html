@@ -9,10 +9,15 @@
 
 <hr>
 
-<div *ngFor="let movie of movies" style="margin-bottom: 20px;">
+<div
+  *ngFor="let movie of movies"
+  (click)="openMovieDetails(movie)"
+  style="margin-bottom: 20px; cursor: pointer;">
+
   <h2>{{ movie.title }}</h2>
-  <img 
-    *ngIf = "movie.poster_path"
+
+  <img
+    *ngIf="movie.poster_path"
     [src]="'https://image.tmdb.org/t/p/w200' + movie.poster_path">
 
   <p>{{ movie.overview }}</p>

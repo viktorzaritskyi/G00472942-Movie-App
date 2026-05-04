@@ -1,2 +1,21 @@
-<h1>Movie Details Page</h1>
-<p>This page is working.</p>
+<h1>{{ movie?.title }}</h1>
+
+<img
+  *ngIf="movie?.poster_path"
+  [src]="'https://image.tmdb.org/t/p/w300' + movie.poster_path">
+
+<p>{{ movie?.overview }}</p>
+
+<h2>Cast</h2>
+<ul>
+  <li *ngFor="let actor of cast">
+    {{ actor.name }} as {{ actor.character }}
+  </li>
+</ul>
+
+<h2>Crew</h2>
+<ul>
+  <li *ngFor="let person of crew">
+    {{ person.name }} - {{ person.job }}
+  </li>
+</ul>

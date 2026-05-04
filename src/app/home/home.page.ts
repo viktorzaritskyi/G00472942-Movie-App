@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MovieService } from '../services/movie.service';
+import { Router } from '@angular/router';
 
 
 
@@ -17,7 +18,10 @@ export class HomePage implements OnInit {
   searchText: string = '';
   title: string = 'Trending Movies';
 
-  constructor(private movieService: MovieService) {}
+  constructor(
+    private movieService: MovieService,
+    private router: Router
+  ) {}
 
   ngOnInit() {
     this.loadTrending();
@@ -44,4 +48,11 @@ export class HomePage implements OnInit {
       this.movies = res.results;
     });
 }
+
+  openMovieDetails(movie: any) {
+    this.router.navigate(['/movie-details', movie.id], {
+      state: { movie: movie }
+    });
+}
+
 }
