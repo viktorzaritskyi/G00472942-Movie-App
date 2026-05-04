@@ -1,7 +1,19 @@
-<h1>Trending Movies</h1>
+<h1>{{title}}</h1>
+
+<input 
+  type="text"
+  [(ngModel)]="searchText"
+  placeholder="Search movie name">
+
+<button (click)="search()">Search</button>
+
+<hr>
 
 <div *ngFor="let movie of movies" style="margin-bottom: 20px;">
-  <h3>{{ movie.title }}</h3>
-  <img [src]="'https://image.tmdb.org/t/p/w200' + movie.poster_path">
+  <h2>{{ movie.title }}</h2>
+  <img 
+    *ngIf = "movie.poster_path"
+    [src]="'https://image.tmdb.org/t/p/w200' + movie.poster_path">
+
   <p>{{ movie.overview }}</p>
 </div>

@@ -18,6 +18,12 @@ export class MovieService {
     );
   }
 
+  searchMovies(searchText: string) {
+    return this.http.get<any>(
+      `${this.baseUrl}/search/movie?api_key=${this.apiKey}&query=${searchText}`
+    );
+  }
+
   getImageUrl(path: string): string {
     return path ? `${this.imageBaseUrl}${path}` : '';
   }
