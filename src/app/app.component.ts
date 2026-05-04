@@ -1,13 +1,11 @@
 import { Component } from '@angular/core';
-import { HomePage } from './home/home.page';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [HomePage],
-  template: `
-    <app-home></app-home>
-  `
+  imports: [RouterOutlet],
+  template: `<router-outlet></router-outlet>`
 })
 export class AppComponent {}
 
