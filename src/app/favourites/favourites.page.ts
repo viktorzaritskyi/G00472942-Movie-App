@@ -25,4 +25,14 @@ export class FavouritesPage implements OnInit {
   openMovieDetails(movie: any) {
     this.router.navigate(['/movie-details', movie.id]);
   }
+
+  removeFromFavourites(movie: any) {
+    let favourites = JSON.parse(localStorage.getItem('favourites') || '[]');
+  
+    favourites = favourites.filter((m: any) => m.id !== movie.id);
+  
+    localStorage.setItem('favourites', JSON.stringify(favourites));
+  
+    this.loadFavourites(); 
+  }
 }

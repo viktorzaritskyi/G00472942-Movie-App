@@ -4,7 +4,9 @@
   *ngIf="movie?.poster_path"
   [src]="'https://image.tmdb.org/t/p/w300' + movie.poster_path">
 
-<button (click)="addToFavourites()">Add to Favourites</button>
+  <button (click)="toggleFavourite()">
+    {{ isFavourite ? 'Remove From Favourites' : 'Add To Favourites' }}
+  </button>
 
 <p>{{ movie?.overview }}</p>
 

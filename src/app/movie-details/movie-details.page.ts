@@ -9,11 +9,14 @@ import { MovieService } from '../services/movie.service';
   imports: [CommonModule],
   templateUrl: 'movie-details.page.html'
 })
+
+
 export class MovieDetailsPage implements OnInit {
 
   movie: any;
   cast: any[] = [];
   crew: any[] = [];
+  isFavourite: boolean = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -34,19 +37,27 @@ export class MovieDetailsPage implements OnInit {
     });
 
     this.movieService.getMovieCredits(id).subscribe(res => {
-      this.cast = res.cast.slice(0, 5);   // first 5 actors
-      this.crew = res.crew.slice(0, 5);   // first 5 crew
+      this.cast = res.cast.slice(0, 5);   
+      this.crew = res.crew.slice(0, 5);  
+      
+    let favourites = JSON.parse(localStorage.getItem('favourites') || '[]');
+      this.isFavourite = favourites.some((m: any) => m.id === id);
     });
   }
 
-  addToFavourites() {
+  toggleFavourite() {
     let favourites = JSON.parse(localStorage.getItem('favourites') || '[]');
   
-    favourites.push(this.movie);
+    if (this.isFavourite) {
+      favourites = favourites.filter((m: any) => m.id !== this.movie.id);
+      this.isFavourite = false;
+    } else {
+      favourites.push(this.movie);
+      this.isFavourite = true;
+    }
   
     localStorage.setItem('favourites', JSON.stringify(favourites));
-  
-    alert('Added to favourites!');
   }
+
   
 }
