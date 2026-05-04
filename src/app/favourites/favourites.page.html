@@ -1,0 +1,15 @@
+<h1>Favourite Movies</h1>
+
+<p *ngIf="favourites.length === 0">No favourite movies yet.</p>
+
+<div *ngFor="let movie of favourites" style="margin-bottom: 25px;">
+  <h2>{{ movie.title }}</h2>
+
+  <img
+    *ngIf="movie.poster_path"
+    [src]="'https://image.tmdb.org/t/p/w200' + movie.poster_path">
+
+  <br>
+
+  <button (click)="openMovieDetails(movie)">Details</button>
+</div>
