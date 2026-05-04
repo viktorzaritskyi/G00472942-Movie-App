@@ -38,4 +38,15 @@ export class MovieDetailsPage implements OnInit {
       this.crew = res.crew.slice(0, 5);   // first 5 crew
     });
   }
+
+  addToFavourites() {
+    let favourites = JSON.parse(localStorage.getItem('favourites') || '[]');
+  
+    favourites.push(this.movie);
+  
+    localStorage.setItem('favourites', JSON.stringify(favourites));
+  
+    alert('Added to favourites!');
+  }
+  
 }
