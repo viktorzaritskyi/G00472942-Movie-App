@@ -1,25 +1,41 @@
+<div style="margin-bottom: 15px;">
+  <a href="/">🏠 Home</a>
+  &nbsp;&nbsp;
+  <a href="/favourites">❤️ Favourites</a>
+</div>
+
 <h1>{{ movie?.title }}</h1>
 
 <img
   *ngIf="movie?.poster_path"
   [src]="'https://image.tmdb.org/t/p/w300' + movie.poster_path">
 
-  <button (click)="toggleFavourite()">
+<div style="margin: 12px 0;">
+  <button
+    (click)="toggleFavourite()"
+    style="background-color: #1976d2; color: white; padding: 8px 12px; border: none; border-radius: 4px;">
     {{ isFavourite ? 'Remove From Favourites' : 'Add To Favourites' }}
   </button>
+</div>
 
 <p>{{ movie?.overview }}</p>
 
 <h2>Cast</h2>
 <ul>
-  <li *ngFor="let actor of cast" (click)="openPerson(actor)" style="cursor: pointer;">
+  <li
+    *ngFor="let actor of cast"
+    (click)="openPerson(actor)"
+    style="cursor: pointer;">
     {{ actor.name }} as {{ actor.character }}
   </li>
 </ul>
 
 <h2>Crew</h2>
 <ul>
-  <li *ngFor="let person of crew" (click)="openPerson(person)" style="cursor: pointer;">
+  <li
+    *ngFor="let person of crew"
+    (click)="openPerson(person)"
+    style="cursor: pointer;">
     {{ person.name }} - {{ person.job }}
   </li>
 </ul>

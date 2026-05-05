@@ -2,20 +2,27 @@
 
 <p *ngIf="favourites.length === 0">No favourite movies yet.</p>
 
-<div *ngFor="let movie of favourites" style="margin-bottom: 25px;">
-  <h2>{{ movie.title }}</h2>
+<div *ngFor="let movie of favourites" style="margin-bottom: 30px;">
+
+  <h3>{{ movie.title || 'Untitled Movie' }}</h3>
 
   <img
     *ngIf="movie.poster_path"
     [src]="'https://image.tmdb.org/t/p/w200' + movie.poster_path">
 
-  <br>
+    <p *ngIf="!movie.poster_path">No image</p>
 
-  <button (click)="openMovieDetails(movie)" style="margin-right: 10px;">
-    Details
-  </button>
-  
-  <button (click)="removeFromFavourites(movie)">
-    Remove
-  </button>
+  <div style="margin-top: 10px;">
+    <button (click)="openMovieDetails(movie)" 
+    style="background-color: #1976d2; color: white; padding: 6px 10px; border: none; border-radius: 4px; margin-right: 8px;">
+      Details
+    </button>
+
+    <button
+    (click)="removeFromFavourites(movie)"
+    style="background-color: #d32f2f; color: white; padding: 6px 10px; border: none; border-radius: 4px;">
+      Remove
+    </button>
+  </div>
+
 </div>

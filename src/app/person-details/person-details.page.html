@@ -17,6 +17,12 @@
   </ul>
 </div>
 
+<div style="margin-bottom: 15px;">
+  <a href="/">🏠 Home</a>
+  &nbsp;&nbsp;
+  <a href="/favourites">❤️ Favourites</a>
+</div>
+
 <h3>Biography</h3>
 <p>{{ person?.biography }}</p>
 
@@ -31,5 +37,9 @@
 
   <br>
 
-  <button (click)="openMovie(movie)">Movie Details</button>
+  <button
+  (click)="openMovie(movie)"
+  style="background-color: #1976d2; color: white; padding: 6px 10px; border: none; border-radius: 4px; margin-top: 8px;">
+  Movie Details
+</button>
 </div>

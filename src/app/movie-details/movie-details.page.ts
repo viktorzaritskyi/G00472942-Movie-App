@@ -48,13 +48,19 @@ export class MovieDetailsPage implements OnInit {
   }
 
   toggleFavourite() {
+    if (!this.movie || !this.movie.id) {
+      return;
+    }
+  
     let favourites = JSON.parse(localStorage.getItem('favourites') || '[]');
   
     if (this.isFavourite) {
       favourites = favourites.filter((m: any) => m.id !== this.movie.id);
       this.isFavourite = false;
     } else {
-      favourites.push(this.movie);
+      if (!favourites.find((m: any) => m.id === this.movie.id)) {
+        favourites.push(this.movie);
+      }
       this.isFavourite = true;
     }
   

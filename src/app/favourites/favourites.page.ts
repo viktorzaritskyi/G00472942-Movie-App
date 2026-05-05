@@ -33,6 +33,6 @@ export class FavouritesPage implements OnInit {
   
     localStorage.setItem('favourites', JSON.stringify(favourites));
   
-    this.loadFavourites(); 
+    this.favourites = favourites;
   }
 }
