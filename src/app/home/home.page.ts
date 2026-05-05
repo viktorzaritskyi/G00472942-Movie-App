@@ -16,7 +16,7 @@ export class HomePage implements OnInit {
 
   movies: any[] = [];
   searchText: string = '';
-  title: string = 'Trending Movies';
+  title: string = 'Today’s Trending Movies';
 
   constructor(
     private movieService: MovieService,
@@ -29,7 +29,7 @@ export class HomePage implements OnInit {
 
 
   loadTrending() {
-  this.title = 'Trending Movies';
+  this.title = 'Today’s Trending Movies';
 
   this.movieService.getTrendingMovies().subscribe((res: any) => {
     this.movies = res.results;

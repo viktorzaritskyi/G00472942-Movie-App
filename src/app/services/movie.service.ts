@@ -39,5 +39,16 @@ export class MovieService {
       `${this.baseUrl}/movie/${id}/credits?api_key=${this.apiKey}`
     );
   }
+
+  getPersonDetails(personId: number) {
+    return this.http.get<any>(
+      `${this.baseUrl}/person/${personId}?api_key=${this.apiKey}`
+    );
+  }
   
+  getPersonMovieCredits(personId: number) {
+    return this.http.get<any>(
+      `${this.baseUrl}/person/${personId}/movie_credits?api_key=${this.apiKey}`
+    );
+  }
 }

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { MovieService } from '../services/movie.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-movie-details',
@@ -20,7 +21,8 @@ export class MovieDetailsPage implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private movieService: MovieService
+    private movieService: MovieService,
+    private router: Router
   ) {}
 
   ngOnInit() {
@@ -59,5 +61,8 @@ export class MovieDetailsPage implements OnInit {
     localStorage.setItem('favourites', JSON.stringify(favourites));
   }
 
+  openPerson(person: any) {
+    this.router.navigate(['/person-details', person.id]);
+  }
   
 }
